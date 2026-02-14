@@ -7,10 +7,6 @@ import base64
 from PIL import Image
 from PIL.ExifTags import TAGS, GPSTAGS
 
-# ======================================================
-# 1. LEER ARCHIVO GPX
-# ======================================================
-
 archivo_gpx = "13_feb_2026_12_05_43_p._m..gpx"
 
 with open(archivo_gpx, "r", encoding="utf-8") as gpx_file:
@@ -23,10 +19,6 @@ for track in gpx.tracks:
         for punto in segmento.points:
             coordenadas_ruta.append((punto.latitude, punto.longitude))
 
-# ======================================================
-# 2. MAPA 2D CON FOLIUM
-# ======================================================
-
 mapa_2D = folium.Map(location=coordenadas_ruta[0], zoom_start=16)
 
 folium.PolyLine(
@@ -34,10 +26,6 @@ folium.PolyLine(
     color="blue",
     weight=4
 ).add_to(mapa_2D)
-
-# ======================================================
-# FUNCIONES PARA LEER GPS DE FOTOS
-# ======================================================
 
 def convertir(coord):
     grados = float(coord[0])
@@ -79,10 +67,6 @@ def obtener_coordenadas(ruta_imagen):
 
     return None
 
-# ======================================================
-# CREAR POPUP CON FOTO
-# ======================================================
-
 def crear_popup_imagen(ruta_imagen):
 
     with open(ruta_imagen, "rb") as img:
@@ -94,10 +78,6 @@ def crear_popup_imagen(ruta_imagen):
     """
 
     return folium.Popup(html, max_width=260)
-
-# ======================================================
-# AGREGAR FOTOS AL MAPA 2D
-# ======================================================
 
 carpeta_fotos = "fotos"
 
@@ -119,19 +99,12 @@ for archivo in os.listdir(carpeta_fotos):
                 icon=folium.Icon(color="blue", icon="camera")
             ).add_to(mapa_2D)
 
-mapa_2D.save("mapa_2D.html")
+mapa_2D.save("mapa_2D.html")=
 
-# ======================================================
-# 3. MAPA 3D CON PYDECK
-# ======================================================
-
-# Convertimos la ruta a DataFrame (tabla)
 df = pd.DataFrame(coordenadas_ruta, columns=["lat", "lon"])
 
-# PyDeck necesita coordenadas en formato [lon, lat]
 df["coordinates"] = df.apply(lambda row: [row["lon"], row["lat"]], axis=1)
 
-# Crear capa 3D de línea
 layer = pdk.Layer(
     "PathLayer",
     data=[{"path": df["coordinates"].tolist()}],
@@ -141,12 +114,11 @@ layer = pdk.Layer(
     get_color=[0, 0, 255]
 )
 
-# Vista del mapa
 view_state = pdk.ViewState(
     latitude=df["lat"].mean(),
     longitude=df["lon"].mean(),
     zoom=16,
-    pitch=50  # ← Esto crea efecto 3D
+    pitch=50  
 )
 
 mapa_3D = pdk.Deck(
