@@ -99,7 +99,7 @@ for archivo in os.listdir(carpeta_fotos):
                 icon=folium.Icon(color="blue", icon="camera")
             ).add_to(mapa_2D)
 
-mapa_2D.save("mapa_2D.html")=
+mapa_2D.save("mapa_2D.html")
 
 df = pd.DataFrame(coordenadas_ruta, columns=["lat", "lon"])
 
